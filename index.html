@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F97316">
   <title>Chiến Binh Rồng Online — Game Nhập Vai Hành Động 2D</title>
-  <meta name="description" content="Chiến Binh Rồng Online — Game nhập vai hành động 2D đa nền tảng Windows PC & Android. Phiêu lưu thế giới rộng lớn, săn Boss, Đệ tử & Hợp thể, Bang hội và sự kiện mỗi ngày.">
+  <meta name="description" content="Chiến Binh Rồng Online — Game nhập vai hành động 2D đa nền tảng Windows PC & Android. Đăng ký tài khoản miễn phí, xem Bảng Xếp Hạng sức mạnh và tải game ngay.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chiến Binh Rồng Online — Game Nhập Vai Hành Động 2D">
   <meta property="og:description" content="Game nhập vai hành động 2D đa nền tảng Windows PC & Android chung một máy chủ.">
-  <meta property="og:image" content="https://anhsuyyy.github.io/tinh-linh-rong/assets/web/hero-daylight.jpg">
-  <meta property="og:url" content="https://anhsuyyy.github.io/tinh-linh-rong/">
+  <meta property="og:image" content="./assets/web/hero-daylight.jpg">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/web/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/web/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +34,8 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
         <a href="#top">Trang Chủ</a>
+        <a href="#tai-khoan">Đăng Ký</a>
+        <a href="#bxh">BXH</a>
         <a href="#chien-binh">Chiến Binh</a>
         <a href="#noi-bat">Tính Năng</a>
         <a href="#tai-game">Tải Game</a>
@@ -43,7 +44,7 @@
 
       <div class="header-actions">
         <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="header-fanpage">FanPage</a>
-        <a href="#tai-game" class="btn btn-primary btn-sm header-cta">Tải Game</a>
+        <a href="#tai-khoan" class="btn btn-primary btn-sm header-cta">Đăng Ký</a>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
         </button>
@@ -56,7 +57,10 @@
     <section class="hero" aria-label="Giới thiệu Chiến Binh Rồng Online">
       <div class="container">
         <div class="hero-center">
-          <span class="hero-pill">Game Nhập Vai Hành Động 2D · PC &amp; Android Chung Máy Chủ</span>
+          <div class="status-pill" id="server-pill" role="status" aria-live="polite">
+            <span class="status-dot checking" id="status-dot"></span>
+            <span id="status-text">Đang kiểm tra trạng thái máy chủ...</span>
+          </div>
 
           <picture class="hero-logo-wrap">
             <source srcset="./assets/web/logo.webp" type="image/webp">
@@ -70,13 +74,13 @@
           </p>
 
           <div class="hero-cta">
-            <a href="#tai-game" class="btn btn-primary btn-lg">
+            <a href="#tai-khoan" class="btn btn-primary btn-lg">
+              <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              <span>Đăng Ký Miễn Phí</span>
+            </a>
+            <a href="#tai-game" class="btn btn-white btn-lg">
               <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>Tải Game Ngay</span>
-            </a>
-            <a href="#noi-bat" class="btn btn-white btn-lg">
-              <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-              <span>Khám Phá Game</span>
             </a>
           </div>
         </div>
@@ -86,6 +90,114 @@
             <source srcset="./assets/web/hero-daylight.webp" type="image/webp">
             <img src="./assets/web/hero-daylight.jpg" alt="Các chiến binh trong thế giới Chiến Binh Rồng Online" class="hero-artwork-img" width="1600" height="728" fetchpriority="high">
           </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT REGISTRATION & LIVE POWER RANKING -->
+    <section class="section section-warm" id="tai-khoan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CỔNG THÀNH VIÊN &amp; VINH DANH</span>
+          <h2>Đăng Ký Tài Khoản &amp; Bảng Xếp Hạng</h2>
+          <p>Tạo tài khoản nhanh để vào game ngay và theo dõi Top chiến binh mạnh nhất máy chủ.</p>
+        </div>
+
+        <div class="portal-grid">
+          <!-- ACCOUNT CARD -->
+          <div class="card auth-card">
+            <div class="card-top-center">
+              <h3>Tài Khoản Chiến Binh</h3>
+              <div class="tab-switch" role="tablist" aria-label="Thao tác tài khoản">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-auth-tab="register">Đăng Ký</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-auth-tab="passwd">Đổi Mật Khẩu</button>
+              </div>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <form id="form-register" class="auth-form" novalidate>
+              <div class="field">
+                <label for="reg-user">Tên tài khoản</label>
+                <input id="reg-user" name="username" type="text" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" autocomplete="username" placeholder="VD: songoku99 (3–20 ký tự không dấu)" required>
+              </div>
+              <div class="field">
+                <label for="reg-pass">Mật khẩu</label>
+                <div class="input-pass">
+                  <input id="reg-pass" name="password" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Từ 4–32 ký tự" required>
+                  <button type="button" class="toggle-pass" data-toggle-pass="reg-pass" aria-label="Hiện mật khẩu">👁</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reg-pass2">Nhập lại mật khẩu</label>
+                <div class="input-pass">
+                  <input id="reg-pass2" name="passwordConfirm" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                  <button type="button" class="toggle-pass" data-toggle-pass="reg-pass2" aria-label="Hiện mật khẩu">👁</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="btn-register">
+                <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                <span>Tạo Tài Khoản Miễn Phí</span>
+              </button>
+              <div class="form-msg" id="reg-msg" role="alert" hidden></div>
+              <p class="form-note">Sau khi đăng ký, mở game trên PC hoặc Android là có thể đăng nhập chơi ngay.</p>
+            </form>
+
+            <!-- CHANGE PASSWORD FORM -->
+            <form id="form-passwd" class="auth-form" hidden novalidate>
+              <div class="field">
+                <label for="pw-user">Tên tài khoản</label>
+                <input id="pw-user" name="username" type="text" autocomplete="username" placeholder="Nhập tài khoản của bạn" required>
+              </div>
+              <div class="field">
+                <label for="pw-old">Mật khẩu hiện tại</label>
+                <div class="input-pass">
+                  <input id="pw-old" name="oldPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu cũ" required>
+                  <button type="button" class="toggle-pass" data-toggle-pass="pw-old" aria-label="Hiện mật khẩu">👁</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pw-new">Mật khẩu mới</label>
+                <div class="input-pass">
+                  <input id="pw-new" name="newPassword" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Mật khẩu mới (4–32 ký tự)" required>
+                  <button type="button" class="toggle-pass" data-toggle-pass="pw-new" aria-label="Hiện mật khẩu">👁</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="btn-passwd">
+                <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a5 5 0 0110 0v4m-11 0h12a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Cập Nhật Mật Khẩu</span>
+              </button>
+              <div class="form-msg" id="pw-msg" role="alert" hidden></div>
+              <p class="form-note">Nên đặt mật khẩu khác biệt để bảo vệ tài khoản an toàn hơn.</p>
+            </form>
+          </div>
+
+          <!-- LIVE RANKING CARD -->
+          <div class="card ranking-card" id="bxh">
+            <div class="ranking-head">
+              <h3>Bảng Xếp Hạng Sức Mạnh</h3>
+              <button type="button" class="btn-refresh" id="btn-ranking-refresh">↻ Làm mới</button>
+            </div>
+
+            <div class="ranking-table-wrap">
+              <table class="ranking-table" aria-label="Bảng xếp hạng sức mạnh">
+                <thead>
+                  <tr>
+                    <th>Hạng</th>
+                    <th>Chiến Binh</th>
+                    <th>Hành Tinh</th>
+                    <th class="num">Sức Mạnh</th>
+                  </tr>
+                </thead>
+                <tbody id="ranking-body">
+                  <tr>
+                    <td colspan="4" class="ranking-state">Đang tải bảng xếp hạng...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="form-note">Bảng xếp hạng tự động cập nhật theo tổng sức mạnh nhân vật trong game.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -205,7 +317,7 @@
         <div class="section-head">
           <span class="eyebrow">TẢI GAME ĐA NỀN TẢNG</span>
           <h2>Bắt Đầu Hành Trình Ngay Hôm Nay</h2>
-          <p>Hỗ trợ Windows PC và Android chung một máy chủ — tạo tài khoản nhanh trực tiếp ngay trong game.</p>
+          <p>Hỗ trợ Windows PC và Android chung một máy chủ — đăng nhập chơi ngay bằng tài khoản vừa tạo.</p>
         </div>
 
         <div class="download-grid">
@@ -213,38 +325,38 @@
             <span class="dl-badge pc">WINDOWS PC</span>
             <h3>Phiên Bản Máy Tính (.exe)</h3>
             <p class="dl-desc">Tải về giải nén và mở chơi ngay trên Windows 10/11, hỗ trợ đầy đủ phím tắt và khung hình mượt mà.</p>
-            <button type="button" class="btn btn-primary btn-block" data-download-platform="pc">
+            <a href="#tai-game" class="btn btn-primary btn-block" id="btn-download-pc" data-download-platform="pc">
               <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm4 15h8m-4-3v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>Tải Bản Windows PC</span>
-            </button>
+            </a>
           </article>
 
           <article class="card dl-card">
             <span class="dl-badge apk">ANDROID MOBILE</span>
             <h3>Phiên Bản Điện Thoại (.apk)</h3>
             <p class="dl-desc">Gọn nhẹ, dễ cài đặt trên Android, góc nhìn ngang rõ nét và đồng bộ tài khoản hoàn toàn với bản PC.</p>
-            <button type="button" class="btn btn-emerald btn-block" data-download-platform="apk">
+            <a href="#tai-game" class="btn btn-emerald btn-block" id="btn-download-apk" data-download-platform="apk">
               <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm5 14h.01" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>Tải Bản Android APK</span>
-            </button>
+            </a>
           </article>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-num">01</span>
-            <h3>Tải Game</h3>
-            <p>Chọn phiên bản Windows PC hoặc Android phù hợp với thiết bị của bạn.</p>
+            <h3>Đăng Ký Tài Khoản</h3>
+            <p>Tạo tài khoản miễn phí ngay trên trang chủ hoặc trực tiếp trong game.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02</span>
-            <h3>Đăng Ký Trong Game</h3>
-            <p>Mở game và tạo tài khoản miễn phí ngay tại màn hình đăng nhập.</p>
+            <h3>Tải &amp; Mở Game</h3>
+            <p>Chọn phiên bản Windows PC hoặc Android phù hợp với thiết bị của bạn.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
             <h3>Chọn Hành Tinh &amp; Chiến</h3>
-            <p>Chọn chiến binh yêu thích và bắt đầu cuộc phiêu lưu cùng cộng đồng.</p>
+            <p>Đăng nhập, chọn chiến binh yêu thích và bắt đầu cuộc phiêu lưu.</p>
           </div>
         </div>
 
@@ -252,7 +364,7 @@
           <span class="eyebrow">CỘNG ĐỒNG CHÍNH THỨC</span>
           <h3>Theo Dõi FanPage Để Nhận Link Tải &amp; Giftcode Mới Nhất</h3>
           <p>Cập nhật lịch sự kiện, thông báo bảo trì và nhận hỗ trợ trực tiếp từ Ban Quản Trị Chiến Binh Rồng Online.</p>
-          <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+          <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" id="support-fanpage-btn">
             <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.5 7.5L3 20l1.2-4.7A8.5 8.5 0 1121 11.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Truy Cập FanPage</span>
           </a>
@@ -274,10 +386,12 @@
       </div>
       <div class="footer-links">
         <a href="#top">Trang chủ</a>
+        <a href="#tai-khoan">Đăng ký</a>
+        <a href="#bxh">Bảng xếp hạng</a>
         <a href="#chien-binh">Chiến binh</a>
         <a href="#noi-bat">Tính năng</a>
         <a href="#tai-game">Tải game</a>
-        <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer">FanPage</a>
+        <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer" id="footer-fanpage">FanPage</a>
       </div>
       <div class="footer-copy">© 2026 Chiến Binh Rồng Online</div>
     </div>
@@ -293,7 +407,7 @@
         Liên kết tải phiên bản mới nhất được ghim trực tiếp tại FanPage chính thức của Chiến Binh Rồng Online.
       </p>
       <div class="modal-actions">
-        <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">
+        <a href="https://www.facebook.com/profile.php?id=61596756621364" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md" id="modal-fanpage-link">
           <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.5 7.5L3 20l1.2-4.7A8.5 8.5 0 1121 11.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Mở FanPage Nhận Link Tải</span>
         </a>
