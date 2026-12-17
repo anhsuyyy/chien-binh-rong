@@ -1,192 +1,137 @@
-const RAW_HUB_JSON = "https://raw.githubusercontent.com/anhsuyyy/tinh-linh-rong/main/server.json";
-const LOCAL_HUB_JSON = "./server.json";
-
-let activeApiBase = "";
-let serverOnline = false;
-
-const elDot = document.getElementById("status-dot");
-const elStatusText = document.getElementById("status-text");
-const elOnline = document.getElementById("m-online");
-const elAccounts = document.getElementById("m-accounts");
-const elMaps = document.getElementById("m-maps");
-const elBosses = document.getElementById("m-bosses");
-const elSource = document.getElementById("server-source");
-const elUrl = document.getElementById("active-server-url");
-const btnCopy = document.getElementById("btn-copy-url");
-
-async function fetchJsonWithTimeout(url, opts = {}, timeoutMs = 4500) {
-  const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { ...opts, signal: ctrl.signal, cache: "no-store" });
-    const data = await res.json();
-    return { ok: res.ok, status: res.status, data };
-  } finally {
-    clearTimeout(id);
-  }
-}
-
-async function resolveHubAndStatus() {
-  let hub = null;
-  try {
-    const r = await fetchJsonWithTimeout(`${RAW_HUB_JSON}?t=${Date.now()}`, {}, 3500);
-    if (r.ok && r.data && r.data.url) hub = r.data;
-  } catch (_) {}
-
-  if (!hub) {
-    try {
-      const r2 = await fetchJsonWithTimeout(`${LOCAL_HUB_JSON}?t=${Date.now()}`, {}, 3000);
-      if (r2.ok && r2.data && r2.data.url) hub = r2.data;
-    } catch (_) {}
-  }
-
-  if (!hub || !hub.url) {
-    elDot.className = "dot offline";
-    elStatusText.textContent = "Chưa tìm thấy cấu hình máy chủ";
-    return;
-  }
-
-  activeApiBase = String(hub.url).trim().replace(/\/+$/, "");
-  elUrl.textContent = activeApiBase;
-  elSource.textContent = hub.source || "Cloud / PC";
-
-  try {
-    const st = await fetchJsonWithTimeout(`${activeApiBase}/api/status?t=${Date.now()}`, {}, 5000);
-    if (st.ok && st.data && st.data.ok) {
-      serverOnline = true;
-      elDot.className = "dot online";
-      const modeName = st.data.mode || hub.source || "Online";
-      elStatusText.textContent = `Máy chủ ĐANG ONLINE (${modeName}) · Sẵn sàng đăng ký & vào game`;
-      elOnline.textContent = st.data.online ?? 0;
-      elAccounts.textContent = st.data.accounts ?? 0;
-      elMaps.textContent = st.data.maps ?? 83;
-      elBosses.textContent = st.data.bosses ?? 36;
-      return;
+(() => {
+  const CHARACTERS = [
+    {
+      name: "Goku",
+      planet: "xayda",
+      planetLabel: "Hành tinh Xayda",
+      desc: "Chiến binh Saiyan kiên cường, nổi bật với lối đánh bùng nổ, hóa Khỉ Khổng Lồ và bứt phá tới Bản Năng Vô Cực.",
+      tags: ["Cận chiến bùng nổ", "Khỉ Khổng Lồ", "Bản Năng Vô Cực"],
+      frameA: "./assets/web/chars/goku-1.png",
+      frameB: "./assets/web/chars/goku-2.png"
+    },
+    {
+      name: "Vegeta",
+      planet: "xayda",
+      planetLabel: "Hành tinh Xayda",
+      desc: "Hoàng tử Saiyan kiêu hãnh, chuyên áp đảo trực diện, khống chế mục tiêu và dồn sát thương mạnh mẽ.",
+      tags: ["Áp đảo trực diện", "Khống chế dứt điểm", "Bản Ngã Tối Thượng"],
+      frameA: "./assets/web/chars/vegeta-1.png",
+      frameB: "./assets/web/chars/vegeta-2.png"
+    },
+    {
+      name: "Piccolo",
+      planet: "namek",
+      planetLabel: "Hành tinh Namếc",
+      desc: "Chiến thuật gia toàn diện của hành tinh Namếc, vừa hỗ trợ hồi phục đồng đội vừa tung đòn xuyên phá uy lực.",
+      tags: ["Trị thương & Hồi sinh", "Makankosappo", "Orange Piccolo"],
+      frameA: "./assets/web/chars/piccolo-1.png",
+      frameB: "./assets/web/chars/piccolo-2.png"
+    },
+    {
+      name: "Gohan",
+      planet: "earth",
+      planetLabel: "Hành tinh Trái Đất",
+      desc: "Sở hữu tiềm năng bùng nổ với Dịch Chuyển Tức Thời, Quả Cầu Kênh Khi và sức mạnh thức tỉnh Gohan Beast.",
+      tags: ["Kamejoko", "Quả Cầu Kênh Khi", "Gohan Beast"],
+      frameA: "./assets/web/chars/gohan-1.png",
+      frameB: "./assets/web/chars/gohan-2.png"
+    },
+    {
+      name: "Trunks",
+      planet: "earth",
+      planetLabel: "Hành tinh Trái Đất",
+      desc: "Chiến binh đến từ tương lai với phong cách cơ động, linh hoạt khống chế và xoay chuyển cục diện trận đấu.",
+      tags: ["Cơ động linh hoạt", "Dịch Chuyển Tức Thời", "Ultimate Trunks"],
+      frameA: "./assets/web/chars/trunks-1.png",
+      frameB: "./assets/web/chars/trunks-2.png"
     }
-  } catch (_) {}
+  ];
 
-  serverOnline = false;
-  elDot.className = "dot offline";
-  elStatusText.textContent = "Máy chủ đang tạm nghỉ / bảo trì — vui lòng quay lại khi đèn chuyển Xanh";
-  elOnline.textContent = "0";
-}
+  const byId = (id) => document.getElementById(id);
+  let charIndex = 0;
 
-btnCopy.addEventListener("click", async () => {
-  if (!activeApiBase) return;
-  try {
-    await navigator.clipboard.writeText(activeApiBase);
-    btnCopy.textContent = "Đã sao chép!";
-    setTimeout(() => (btnCopy.textContent = "Sao chép link"), 1800);
-  } catch (_) {}
-});
+  function renderCharacter(nextIndex) {
+    charIndex = (nextIndex + CHARACTERS.length) % CHARACTERS.length;
+    const c = CHARACTERS[charIndex];
+    const card = byId("char-stage-card");
+    if (card) card.dataset.planet = c.planet;
 
-// Chuyển tab Đăng ký / Đổi mật khẩu
-document.querySelectorAll(".auth-tab").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".auth-tab").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const isReg = btn.dataset.tab === "register";
-    document.getElementById("form-register").hidden = !isReg;
-    document.getElementById("form-passwd").hidden = isReg;
+    const frameA = byId("char-frame-a");
+    const frameB = byId("char-frame-b");
+    if (frameA) { frameA.src = c.frameA; frameA.alt = c.name; }
+    if (frameB) frameB.src = c.frameB;
+
+    const badge = byId("char-planet-badge");
+    if (badge) {
+      badge.className = `planet-badge ${c.planet}`;
+      badge.textContent = c.planetLabel;
+    }
+    if (byId("char-name")) byId("char-name").textContent = c.name;
+    if (byId("char-desc")) byId("char-desc").textContent = c.desc;
+
+    const tagsWrap = byId("char-tags");
+    if (tagsWrap) {
+      tagsWrap.replaceChildren(...c.tags.map((text) => {
+        const span = document.createElement("span");
+        span.className = "skill-chip";
+        span.textContent = text;
+        return span;
+      }));
+    }
+
+    document.querySelectorAll("[data-char]").forEach((pill, i) => {
+      const active = i === charIndex;
+      pill.classList.toggle("active", active);
+      pill.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  document.querySelectorAll("[data-char]").forEach((pill, i) => {
+    pill.addEventListener("click", () => renderCharacter(i));
   });
-});
+  byId("char-prev")?.addEventListener("click", () => renderCharacter(charIndex - 1));
+  byId("char-next")?.addEventListener("click", () => renderCharacter(charIndex + 1));
+  renderCharacter(0);
 
-function showMsg(el, ok, text) {
-  el.hidden = false;
-  el.className = `form-msg ${ok ? "ok" : "err"}`;
-  el.textContent = text;
-}
+  const navToggle = byId("nav-toggle");
+  const mainNav = byId("main-nav");
+  navToggle?.addEventListener("click", () => {
+    const open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  mainNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      navToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
 
-// Xử lý Đăng ký tài khoản
-document.getElementById("form-register").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const msgEl = document.getElementById("reg-msg");
-  const btn = document.getElementById("btn-register");
-  const username = document.getElementById("reg-user").value.trim();
-  const password = document.getElementById("reg-pass").value;
-  const password2 = document.getElementById("reg-pass2").value;
-
-  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-    return showMsg(msgEl, false, "Tên tài khoản phải từ 3–20 ký tự (chữ không dấu, số hoặc dấu _).");
-  }
-  if (password.length < 4) {
-    return showMsg(msgEl, false, "Mật khẩu phải có ít nhất 4 ký tự!");
-  }
-  if (password !== password2) {
-    return showMsg(msgEl, false, "Mật khẩu nhập lại không khớp!");
-  }
-
-  await resolveHubAndStatus();
-  if (!activeApiBase || !serverOnline) {
-    return showMsg(msgEl, false, "Máy chủ hiện đang tạm tắt bảo trì! Vui lòng đợi đèn trạng thái chuyển sang ĐANG ONLINE rồi bấm lại nhé.");
-  }
-
-  btn.disabled = true;
-  btn.textContent = "Đang khởi tạo tài khoản...";
-  try {
-    const res = await fetchJsonWithTimeout(
-      `${activeApiBase}/api/register`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password })
-      },
-      7000
-    );
-    if (res.ok && res.data && res.data.ok) {
-      showMsg(msgEl, true, `🎉 ${res.data.message}`);
-      if (res.data.totalAccounts != null) {
-        elAccounts.textContent = res.data.totalAccounts;
-      }
-      e.target.reset();
+  const modal = byId("download-modal");
+  function openDownloadModal(platform) {
+    if (!modal) return;
+    const title = byId("modal-title");
+    const body = byId("modal-body");
+    if (platform === "pc") {
+      if (title) title.textContent = "Tải Phiên Bản Windows PC (.exe)";
+      if (body) body.textContent = "Link tải bản Windows PC mới nhất đang được ghim trực tiếp tại FanPage chính thức của Chiến Binh Rồng Online.";
     } else {
-      showMsg(msgEl, false, (res.data && res.data.error) || "Không thể đăng ký tài khoản lúc này.");
+      if (title) title.textContent = "Tải Phiên Bản Android (.apk)";
+      if (body) body.textContent = "Link tải bản Android APK mới nhất đang được ghim trực tiếp tại FanPage chính thức của Chiến Binh Rồng Online.";
     }
-  } catch (_) {
-    showMsg(msgEl, false, "Không kết nối được tới máy chủ! Hãy thử tải lại trang sau vài giây.");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "⚡ Tạo Tài Khoản Miễn Phí";
+    modal.hidden = false;
   }
-});
-
-// Xử lý Đổi mật khẩu
-document.getElementById("form-passwd").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const msgEl = document.getElementById("pw-msg");
-  const btn = document.getElementById("btn-passwd");
-  const username = document.getElementById("pw-user").value.trim();
-  const oldPassword = document.getElementById("pw-old").value;
-  const newPassword = document.getElementById("pw-new").value;
-
-  await resolveHubAndStatus();
-  if (!activeApiBase || !serverOnline) {
-    return showMsg(msgEl, false, "Máy chủ hiện đang tạm tắt bảo trì! Vui lòng thử lại khi máy chủ ĐANG ONLINE.");
+  function closeDownloadModal() {
+    if (modal) modal.hidden = true;
   }
-
-  btn.disabled = true;
-  try {
-    const res = await fetchJsonWithTimeout(
-      `${activeApiBase}/api/change-password`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, oldPassword, newPassword })
-      },
-      7000
-    );
-    if (res.ok && res.data && res.data.ok) {
-      showMsg(msgEl, true, `✅ ${res.data.message}`);
-      e.target.reset();
-    } else {
-      showMsg(msgEl, false, (res.data && res.data.error) || "Đổi mật khẩu thất bại.");
-    }
-  } catch (_) {
-    showMsg(msgEl, false, "Không kết nối được tới máy chủ!");
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-resolveHubAndStatus();
-setInterval(resolveHubAndStatus, 12000);
+  document.querySelectorAll("[data-download-platform]").forEach((btn) => {
+    btn.addEventListener("click", () => openDownloadModal(btn.dataset.downloadPlatform));
+  });
+  byId("modal-close")?.addEventListener("click", closeDownloadModal);
+  byId("modal-ok")?.addEventListener("click", closeDownloadModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeDownloadModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.hidden) closeDownloadModal();
+  });
+})();

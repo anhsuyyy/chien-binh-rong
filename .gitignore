@@ -1,0 +1,8 @@
+# Keep saved reference dumps & raw uncompressed source art out of GitHub Pages
+Diễn Đàn - Chú Bé Rồng Onlines - Ngọc Rồng Online_files/
+assets/banner/
+assets/brand/
+assets/characters/
+assets/costumes/
+.DS_Store
+Thumbs.db
